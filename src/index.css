@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Цвета как "R G B" — работает прозрачность: bg-surface/80 */
+:root {
+  --bg: 240 247 255;
+  --surface: 255 255 255;
+  --surface-2: 226 238 252;
+  --fg: 8 27 56;
+  --muted: 82 105 140;
+  --border: 8 27 56;
+  --shadow: 8 40 100;
+}
+.dark {
+  --bg: 6 18 34;
+  --surface: 10 28 52;
+  --surface-2: 16 40 72;
+  --fg: 232 242 255;
+  --muted: 142 168 204;
+  --border: 200 225 255;
+  --shadow: 0 6 20;
+}
+
+@layer base {
+  *, ::before, ::after { @apply border-border/10; }
+  html { @apply scroll-smooth; }
+  body { @apply bg-bg font-sans text-base leading-relaxed text-fg antialiased transition-colors duration-300; }
+  h1, h2, h3, h4 { @apply font-display font-bold; letter-spacing: -0.02em; }
+  :focus-visible { @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-bg; }
+  ::selection { @apply bg-brand/20; }
+}
+@layer components {
+  .text-gradient { @apply bg-brand-gradient-text bg-clip-text text-transparent; }
+  .glass { @apply border-border/10 bg-surface/70 backdrop-blur-xl; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-14px) rotate(var(--r, 0deg)); } }
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+.blueprint {
+  background-image: linear-gradient(rgba(125,190,255,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(125,190,255,.09) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+@media print {
+  header, footer { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Дополнительная визуальная отделка */
+html { scroll-padding-top: 5rem; }
+body { background-image: radial-gradient(ellipse at 12% 4%, rgba(56,189,248,.055), transparent 32rem); }
+::selection { color: #071A3A; }
+a, button { -webkit-tap-highlight-color: transparent; }
+img { max-width: 100%; }

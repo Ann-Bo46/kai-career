@@ -1,0 +1,6 @@
+{
+  "tech": { "ist": 1, "mash": 0.8, "kto": 0.75, "bez": 0.3 },
+  "economy": { "eco": 1, "mgmt": 0.3 },
+  "management": { "mgmt": 1, "eco": 0.3 },
+  "safety": { "bez": 1 }
+}
